@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Neeli Meghana, B.Tech CSE student." />
+  <title>Neeli Meghana | Student Portfolio</title>
+  <style>
+    :root {
+      --bg: #f6f7ff; --surface: rgba(255,255,255,.82); --text: #20233a;
+      --muted: #68708a; --accent: #6c63ff; --accent2: #a56bff;
+      --line: rgba(70,76,120,.14); --shadow: 0 18px 55px rgba(54,54,110,.12);
+    }
+    body.dark {
+      --bg: #111326; --surface: rgba(29,32,57,.88); --text: #f3f2ff;
+      --muted: #b4b7d0; --accent: #a69cff; --accent2: #d19aff;
+      --line: rgba(220,220,255,.14); --shadow: 0 18px 55px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; transition: background .3s, color .3s; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 12% 10%, rgba(108,99,255,.17), transparent 28%), radial-gradient(circle at 90% 30%, rgba(165,107,255,.14), transparent 26%); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 850; letter-spacing: -.6px; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover, .navlinks a.active { color: var(--accent); }
+    button { font: inherit; cursor: pointer; }
+    .theme { border: 1px solid var(--line); color: var(--text); background: var(--surface); border-radius: 50px; padding: 9px 13px; }
+    .menu { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 8px 11px; }
+    .hero { min-height: 640px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 55px; padding-top: 60px; padding-bottom: 80px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); padding: 7px 13px; border-radius: 50px; font-size: .84rem; font-weight: 700; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -3px; margin: 22px 0 18px; }
+    h1 span { background: linear-gradient(100deg, var(--accent), var(--accent2)); color: transparent; background-clip: text; }
+    .intro { color: var(--muted); font-size: 1.1rem; max-width: 590px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .primary { background: linear-gradient(110deg, var(--accent), var(--accent2)); color: white; border: 0; }
+    .secondary { background: var(--surface); }
+    .hero-card { position: relative; padding: 28px; border-radius: 28px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-card::before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); filter: blur(1px); opacity: .16; right: -65px; top: -70px; }
+    .avatar { width: 118px; height: 118px; border-radius: 30px; display: grid; place-items: center; font-size: 2.7rem; font-weight: 900; color: white; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 12px 30px rgba(108,99,255,.28); }
+    .card-name { font-size: 1.5rem; font-weight: 850; margin: 20px 0 2px; }
+    .muted { color: var(--muted); }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .mini { padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface) 75%, var(--accent) 4%); }
+    .mini strong { display: block; font-size: .82rem; }
+    .mini small { color: var(--muted); }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 28px; }
+    .kicker { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: .76rem; font-weight: 850; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -1.2px; margin: 6px 0 8px; }
+    .section-desc { color: var(--muted); max-width: 650px; margin: 0; }
+    .about-box, .edu-card, .interest-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 25px; box-shadow: 0 8px 30px rgba(54,54,110,.05); }
+    .about-box p { margin: 0; color: var(--muted); font-size: 1.04rem; }
+    .education { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .edu-card { position: relative; overflow: hidden; }
+    .edu-card::after { content: ""; position: absolute; width: 80px; height: 80px; border-radius: 50%; right: -28px; top: -30px; background: color-mix(in srgb, var(--accent) 13%, transparent); }
+    .edu-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 1.3rem; }
+    .edu-card h3 { margin: 18px 0 4px; font-size: 1.1rem; }
+    .edu-card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .tag { padding: 9px 14px; border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); border-radius: 50px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--text); font-size: .9rem; font-weight: 650; }
+    .interest-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .interest-card { display: flex; gap: 16px; align-items: flex-start; }
+    .interest-card .emoji { font-size: 1.8rem; }
+    .interest-card h3 { margin: 0 0 4px; }
+    .interest-card p { margin: 0; color: var(--muted); }
+    .cta { padding: 34px; border-radius: 24px; color: white; background: linear-gradient(115deg, #625cf2, #a46be9); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .cta h2 { margin: 0 0 5px; font-size: 1.8rem; }
+    .cta p { margin: 0; opacity: .86; }
+    .cta .btn { background: white; color: #625cf2; border: 0; white-space: nowrap; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    #topBtn { position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px; border: 0; border-radius: 14px; color: white; background: var(--accent); box-shadow: var(--shadow); display: none; z-index: 8; }
+    #topBtn.visible { display: block; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; gap: 35px; padding-top: 65px; }
+      .hero-card { max-width: 480px; }
+      .education { grid-template-columns: 1fr; }
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px; flex-direction: column; align-items: flex-start; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .navlinks.open { display: flex; }
+      .menu { display: inline-block; }
+      .nav-actions { display: flex; gap: 8px; }
+      .interest-grid { grid-template-columns: 1fr; }
+      .cta { align-items: flex-start; flex-direction: column; }
+      h1 { letter-spacing: -2px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">MEGHANA<span>.</span></a>
+      <div class="navlinks" id="navlinks">
+        <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#interests">Interests</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme" id="themeBtn" aria-label="Toggle colour theme">☾ Theme</button>
+        <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="eyebrow">✦ STUDENT PORTFOLIO</div>
+        <h1>Hello, I'm<br><span>Neeli Meghana</span></h1>
+        <p class="intro">A B.Tech Computer Science and Engineering student at Vignan University, Vadlamudi. I enjoy sports, exploring new ideas, and continuously learning.</p>
+        <div class="actions"><a class="btn primary" href="#about">Explore my portfolio ↗</a><a class="btn secondary" href="#education">My education</a></div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar" aria-label="Initials NM">NM</div>
+        <div class="card-name">Neeli Meghana</div>
+        <div class="muted">Computer Science & Engineering</div>
+        <div class="mini-grid">
+          <div class="mini"><strong>Registration No.</strong><small>261FA04E87</small></div>
+          <div class="mini"><strong>University</strong><small>Vignan University</small></div>
+          <div class="mini"><strong>Branch</strong><small>B.Tech · CSE</small></div>
+          <div class="mini"><strong>Based at</strong><small>Vadlamudi, AP</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="wrap reveal">
+        <div class="section-head"><div class="kicker">A little about me</div><h2>About Me</h2><p class="section-desc">Curious mind. Positive attitude. Always learning.</p></div>
+        <div class="about-box"><p>I'm Neeli Meghana, currently pursuing my Bachelor of Technology in Computer Science and Engineering at Vignan University, Vadlamudi. I believe learning is a continuous journey. I am interested in taking part in sports, discovering new things, and developing my knowledge and skills step by step.</p></div>
+        <div class="tag-row"><span class="tag">Computer Science</span><span class="tag">Learning mindset</span><span class="tag">Team spirit</span><span class="tag">Curiosity</span></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap reveal">
+        <div class="section-head"><div class="kicker">My academic journey</div><h2>Education</h2><p class="section-desc">The learning experiences that have shaped my journey so far.</p></div>
+        <div class="education">
+          <article class="edu-card"><div class="edu-icon">🎓</div><h3>B.Tech — CSE</h3><p>Vignan University<br>Vadlamudi</p></article>
+          <article class="edu-card"><div class="edu-icon">📘</div><h3>Intermediate</h3><p>Sri Chaitanya College</p></article>
+          <article class="edu-card"><div class="edu-icon">🏫</div><h3>10th Standard</h3><p>Municipal High School</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap reveal">
+        <div class="section-head"><div class="kicker">Beyond the classroom</div><h2>Interests & Strengths</h2><p class="section-desc">A few things that keep me motivated and growing.</p></div>
+        <div class="interest-grid">
+          <article class="interest-card"><div class="emoji">🏅</div><div><h3>Sports</h3><p>I enjoy sports and the teamwork, focus, and discipline that come with them.</p></div></article>
+          <article class="interest-card"><div class="emoji">💡</div><div><h3>Learning New Things</h3><p>I like exploring new topics, gaining knowledge, and improving a little every day.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap reveal">
+      <div class="cta"><div><h2>Thank you for visiting!</h2><p>This portfolio is a snapshot of my academic journey and interests.</p></div><a class="btn" href="#home">Back to top ↑</a></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Neeli Meghana</span><span>Made with curiosity & creativity ✦</span></div></footer>
+  <button id="topBtn" aria-label="Back to top">↑</button>
+
+  <script>
+    const body = document.body;
+    const themeBtn = document.getElementById('themeBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    const topBtn = document.getElementById('topBtn');
+
+    themeBtn.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      const dark = body.classList.contains('dark');
+      themeBtn.textContent = dark ? '☀ Light' : '☾ Theme';
+    });
+
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    window.addEventListener('scroll', () => topBtn.classList.toggle('visible', window.scrollY > 450));
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const sections = [...document.querySelectorAll('main section[id]')];
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach(section => { if (window.scrollY >= section.offsetTop - 130) current = section.id; });
+      navlinks.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    });
+  </script>
+</body>
+</html>
